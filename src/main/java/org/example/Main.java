@@ -24,13 +24,19 @@ public class Main {
         }
 
 
-        lines.forEach(l->
+        lines.forEach(l->{
 
-                orders.add(
+                try{orders.add(
                         new Order(
                                 Integer.parseInt(l.getFirst()),
                                 Integer.parseInt(l.get(1)),
-                                Double.parseDouble(l.get(2)))));
+                                Double.parseDouble(l.get(2))));} catch (Exception e) {
+                    System.err.println("Could not parse number "+e);
+                }
+
+                });
+
+
 
 
         orders.forEach(System.out::println);
