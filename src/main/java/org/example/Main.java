@@ -6,6 +6,12 @@ public class Main {
     public static void main(String[] args) {
 
     }
+
+    //Helleu
+    public void call(){
+        System.out.println("YO");
+    }
 }
 
-//Helleu
+
+
