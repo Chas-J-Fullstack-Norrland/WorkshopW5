@@ -9,7 +9,7 @@ public class Main {
     public static void main(String[] args) {
 
 
-        FileRead reader = new FileRead("src//orderData.csv");
+        FileRead reader = new FileRead("src//orderData_error.csv");
 
         try{
             reader.fetchStream().forEach(System.out::println);
