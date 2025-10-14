@@ -12,7 +12,7 @@ public class FileRead{
     BufferedReader reader;
 
     public FileRead(String filepath) {
-        Path path;
+        path = Path.of(filepath);
     }
 
     public Stream<String> fetchStream() throws IOException {
