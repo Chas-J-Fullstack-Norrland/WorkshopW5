@@ -15,17 +15,16 @@ public class Main {
 
     public static void main(String[] args){
 
-
         List<Order> orders = new ArrayList<>();
         List<List<String>> lines = new ArrayList<>();
 
 
-        FileRead reader = new FileRead("src//orderData_error.csv");
-        log.info("Attempting to open file {}","src//orderData_error.csv");
+        FileRead reader = new FileRead(args[0]);
+        log.info("Attempting to open file {}",args[0]);
 
 
         try{
-           reader.fetchStream().skip(1).forEach(s-> lines.add(
+           reader.fetchStrings().parallelStream().skip(1).forEach(s-> lines.add(
                    List.of(s.split(";"))));
         } catch (IOException e) {
             log.error("No such File: {}",e.getMessage(),e);
